@@ -384,14 +384,26 @@
             font-weight: 500;
         }
 
-        .detail-item b {
-            color: var(--accent);
-            font-weight: 800;
+        /* Paywall Overlay */
+        .paywall-wrap { position: relative; }
+        .paywall-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 4, 8, 0.4);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
         }
+        .locked-content { filter: blur(15px); pointer-events: none; }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
         @media (min-width: 768px) {
             .mobile-nav {
@@ -507,50 +519,59 @@
 
         <!-- RESULTS VIEW -->
         <div id="v-results" class="view">
-            <div class="card" style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
-                <div class="res-img-wrap" style="width: 140px; height: 140px; border-radius: 50%;">
-                    <img id="img-res" src="" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-
-                <div style="width: 100%;">
-                    <h3 id="res-st" style="text-align: center; margin-bottom: 24px;">--</h3>
-
-                    <div class="details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                        <div class="detail-item">
-                            <span data-i18n="m-jaw">Maxilar</span>
-                            <b id="val-jaw">--</b>
+            <div class="paywall-wrap">
+                <div id="res-lock" class="locked-content">
+                    <div class="card" style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
+                        <div class="res-img-wrap" style="width: 140px; height: 140px; border-radius: 50%;">
+                            <img id="img-res" src="" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
-                        <div class="detail-item">
-                            <span data-i18n="m-eyes">Olhos</span>
-                            <b id="val-eyes">--</b>
-                        </div>
-                        <div class="detail-item">
-                            <span data-i18n="m-mouth">Boca</span>
-                            <b id="val-mouth">--</b>
-                        </div>
-                        <div class="detail-item">
-                            <span data-i18n="m-nose">Nariz</span>
-                            <b id="val-nose">--</b>
-                        </div>
-                        <div class="detail-item" style="grid-column: span 2;">
-                            <span data-i18n="m-skin">Pele</span>
-                            <b id="val-skin">--</b>
+                        <div style="width: 100%;">
+                            <h3 id="res-st" style="text-align: center; margin-bottom: 24px;">--</h3>
+                            <div class="details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="detail-item">
+                                    <span data-i18n="m-jaw">Maxilar</span>
+                                    <b id="val-jaw">--</b>
+                                </div>
+                                <div class="detail-item">
+                                    <span data-i18n="m-eyes">Olhos</span>
+                                    <b id="val-eyes">--</b>
+                                </div>
+                                <div class="detail-item">
+                                    <span data-i18n="m-mouth">Boca</span>
+                                    <b id="val-mouth">--</b>
+                                </div>
+                                <div class="detail-item">
+                                    <span data-i18n="m-nose">Nariz</span>
+                                    <b id="val-nose">--</b>
+                                </div>
+                                <div class="detail-item" style="grid-column: span 2;">
+                                    <span data-i18n="m-skin">Pele</span>
+                                    <b id="val-skin">--</b>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    <div class="score-wrap" style="margin-top: 0; margin-bottom: 24px;">
+                        <p class="score-txt" data-i18n="r-score">TOTAL GLOW</p>
+                        <div class="score-val" id="res-val">--</div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Total Score at the end of the list -->
-            <div class="score-wrap" style="margin-top: 0; margin-bottom: 24px;">
-                <p class="score-txt" data-i18n="r-score">TOTAL GLOW</p>
-                <div class="score-val" id="res-val">--</div>
+                <div id="res-paywall" class="paywall-overlay">
+                    <i data-lucide="lock" style="width: 48px; height: 48px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h2 style="margin-bottom: 8px;">Função Bloqueada</h2>
+                    <p style="opacity: 0.7; font-size: 14px; margin-bottom: 24px;">Tenha acesso ilimitado à sua análise completa e dicas exclusivas.</p>
+                    <a href="https://go.invictuspay.app.br/g6sb1lzebc" target="_blank" class="btn" style="text-decoration: none;">
+                        DESBLOQUEAR ACESSO
+                    </a>
+                </div>
             </div>
 
             <div class="card" style="padding: 24px;">
                 <p id="res-tp" style="color: var(--text-muted); font-size: 14px; text-align: center;"></p>
             </div>
 
-            <button class="btn" onclick="nav('scan')">
+            <button class="btn btn-secondary" onclick="nav('scan')" style="margin-top: 12px;">
                 <i data-lucide="refresh-cw"></i> <span data-i18n="b-new">NOVO SCAN</span>
             </button>
         </div>
@@ -558,7 +579,19 @@
         <!-- HISTORY VIEW -->
         <div id="v-history" class="view">
             <h2 style="margin-bottom: 24px;" data-i18n="h-title">Histórico</h2>
-            <div id="hist-list"></div>
+            <div class="paywall-wrap" style="min-height: 400px;">
+                <div class="locked-content">
+                    <div id="hist-list"></div>
+                </div>
+                <div class="paywall-overlay">
+                    <i data-lucide="lock" style="width: 48px; height: 48px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h2 style="margin-bottom: 8px;">Função Bloqueada</h2>
+                    <p style="opacity: 0.7; font-size: 14px; margin-bottom: 24px;">Salve e acompanhe seu progresso de glow up com o histórico elite.</p>
+                    <a href="https://go.invictuspay.app.br/g6sb1lzebc" target="_blank" class="btn" style="text-decoration: none;">
+                        DESBLOQUEAR ACESSO
+                    </a>
+                </div>
+            </div>
         </div>
 
         <!-- TIPS VIEW -->
@@ -589,6 +622,8 @@
     <script>
         const state = {
             lang: 'pt',
+            activeView: 'home',
+            scansDone: parseInt(localStorage.getItem('ozn_scans') || '0'),
             history: JSON.parse(localStorage.getItem('ozn_hist') || '[]'),
             i18n: {
                 pt: {
@@ -692,7 +727,7 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 const data = e.target.result;
-                const score = Math.floor(Math.random() * 83) + 15;
+                const score = Math.floor(Math.random() * 86) + 15; // 15 to 100
                 state.history.unshift({ data, score, date: new Date().toLocaleDateString() });
                 localStorage.setItem('ozn_hist', JSON.stringify(state.history.slice(0, 10)));
                 displayResults(data, score);
@@ -715,7 +750,7 @@
             ctx.drawImage(v, 0, 0);
 
             const data = c.toDataURL('image/jpeg');
-            const score = Math.floor(Math.random() * 83) + 15;
+            const score = Math.floor(Math.random() * 86) + 15; // 15 to 100
 
             state.history.unshift({ data, score, date: new Date().toLocaleDateString() });
             localStorage.setItem('ozn_hist', JSON.stringify(state.history.slice(0, 10)));
@@ -724,13 +759,16 @@
         }
 
         function displayResults(data, score) {
+            state.scansDone++;
+            localStorage.setItem('ozn_scans', state.scansDone);
+
             document.getElementById('img-res').src = data;
             document.getElementById('res-val').innerText = score;
 
             // Random sub-metrics
             const metrics = ['jaw', 'eyes', 'mouth', 'nose', 'skin'];
             metrics.forEach(m => {
-                const s = Math.floor(Math.random() * 83) + 15;
+                const s = Math.floor(Math.random() * 86) + 15; // 15 to 100
                 document.getElementById(`val-${m}`).innerText = s;
             });
 
@@ -740,6 +778,11 @@
 
             document.getElementById('res-st').innerText = st;
             document.getElementById('res-tp').innerText = tp;
+
+            // Paywall logic: first scan is free
+            const isFirst = state.scansDone === 1;
+            document.getElementById('res-lock').classList.toggle('locked-content', !isFirst);
+            document.getElementById('res-paywall').classList.toggle('hidden', isFirst);
 
             nav('results');
         }
